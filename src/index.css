@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --color-accent-blue: #3B82F6;
+  --color-success-green: #10B981;
+  --color-warning-amber: #F59E0B;
+  --color-danger-red: #EF4444;
+}
+
+:root {
+  --bg-main: #0A0C10;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-hover: rgba(255, 255, 255, 0.05);
+  --text-primary: #EEF2F7;
+  --text-secondary: #94A3B8;
+  --nav-bg: rgba(10, 12, 16, 0.8);
+  --glow-color: rgba(59, 130, 246, 0.3);
+}
+
+.light {
+  --bg-main: #F1F5F9;
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-hover: rgba(255, 255, 255, 0.9);
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --glow-color: rgba(59, 130, 246, 0.1);
+}
+
+body {
+  @apply bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-accent-blue/30 overflow-x-hidden;
+  font-family: "Inter", "Cairo", sans-serif;
+  background-image: 
+    radial-gradient(circle at 0% 0%, var(--glow-color) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, var(--glow-color) 0%, transparent 40%);
+  background-attachment: fixed;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+}
+
+.glass-card {
+  @apply backdrop-blur-xl bg-[var(--glass)] border border-[var(--glass-border)] rounded-2xl transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply border-accent-blue/30 bg-[var(--glass-hover)];
+  box-shadow: 0 0 20px -5px var(--glow-color);
+}
+
+.glass-sidebar {
+  @apply backdrop-blur-2xl bg-[var(--nav-bg)] border-r border-[var(--glass-border)];
+}
+
+.glass-header {
+  @apply backdrop-blur-md bg-[var(--nav-bg)] border-b border-[var(--glass-border)];
+}
+
+.glow-text {
+  text-shadow: 0 0 15px var(--glow-color);
+}
+
+/* Arabic Specific adjustments */
+[lang="ar"] {
+  font-family: "Cairo", sans-serif;
+  direction: rtl;
+}
+
+.technical-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+.light .technical-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
